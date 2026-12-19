@@ -42,6 +42,14 @@ fn decodes_negative_int8() {
 }
 
 #[test]
+fn decodes_sign_extended_positive_int8() {
+    let mut data = "00".repeat(31);
+    data.push_str("7f");
+    let values = decode_static(&types(&["int8"]), &data).unwrap();
+    assert_eq!(values[0].value, "127");
+}
+
+#[test]
 fn rejects_short_payload() {
     assert!(decode_static(&types(&["uint256"]), "00").is_err());
 }
